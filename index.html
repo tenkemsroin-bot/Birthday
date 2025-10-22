@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD - TEN KEMSROIN</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ff6ec4;
+            --primary-purple: #7873f5;
+            --gradient-bg: linear-gradient(135deg, var(--primary-pink), var(--primary-purple));
+            --text-dark: #2d2d2d;
+            --text-light: #ffffff;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background: #f8f9fa;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        section {
+            padding: 4rem 0;
+            min-height: 50vh;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-text {
+            color: var(--text-light);
+            padding: 2rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-hero {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Card Swiping */
+        .card-swipe-container {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            perspective: 1000px;
+            margin: 2rem auto;
+        }
+
+        .card-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.6s ease;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        @keyframes autoSwipe {
+            0% {
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+                z-index: 4;
+            }
+
+            25% {
+                transform: translateX(-50%) rotate(-5deg);
+                opacity: 0.8;
+                z-index: 3;
+            }
+
+            50% {
+                transform: translateX(-100%) rotate(-10deg);
+                opacity: 0;
+                z-index: 2;
+            }
+
+            50.1% {
+                transform: translateX(100%) rotate(10deg);
+                opacity: 0;
+                z-index: 1;
+            }
+
+            100% {
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+                z-index: 4;
+            }
+        }
+
+        .card-stack .card:nth-child(1) {
+            animation: autoSwipe 16s infinite ease-in-out;
+        }
+
+        .card-stack .card:nth-child(2) {
+            animation: autoSwipe 16s infinite ease-in-out 2s;
+        }
+
+        .card-stack .card:nth-child(3) {
+            animation: autoSwipe 16s infinite ease-in-out 4s;
+        }
+
+        .card-stack .card:nth-child(4) {
+            animation: autoSwipe 16s infinite ease-in-out 6s;
+        }
+
+        .card-stack .card:nth-child(5) {
+            animation: autoSwipe 16s infinite ease-in-out 8s;
+        }
+
+        .card-stack .card:nth-child(6) {
+            animation: autoSwipe 16s infinite ease-in-out 10s;
+        }
+
+        .card-stack .card:nth-child(7) {
+            animation: autoSwipe 16s infinite ease-in-out 12s;
+        }
+
+        .card-stack .card:nth-child(8) {
+            animation: autoSwipe 16s infinite ease-in-out 14s;
+        }
+
+        .card-stack .card:nth-child(9) {
+            animation: autoSwipe 16s infinite ease-in-out 16s;
+        }
+
+        .card-stack .card:nth-child(10) {
+            animation: autoSwipe 16s infinite ease-in-out 18s;
+        }
+
+        .card-stack .card:nth-child(11) {
+            animation: autoSwipe 16s infinite ease-in-out 20s;
+        }
+
+        .card-stack .card:nth-child(12) {
+            animation: autoSwipe 16s infinite ease-in-out 22s;
+        }
+
+        .card-stack .card:nth-child(13) {
+            animation: autoSwipe 16s infinite ease-in-out 24s;
+        }
+
+        .card-stack .card:nth-child(14) {
+            animation: autoSwipe 16s infinite ease-in-out 26s;
+        }
+
+        .card-stack .card:nth-child(15) {
+            animation: autoSwipe 16s infinite ease-in-out 28s;
+        }
+
+        .about-section {
+            text-align: center;
+            padding: 5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        .about-marquee {
+            display: flex;
+            gap: 1rem;
+            animation: marqueeScroll 10s linear infinite;
+        }
+
+        .about-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .about-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            flex-shrink: 0;
+            width: 250px;
+            height: 300px;
+        }
+
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-pink);
+        }
+
+        .card-title {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        .card-text {
+            color: #444;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-card {
+                width: 200px;
+                height: 250px;
+            }
+
+            .card-img-top {
+                height: 120px;
+            }
+        }
+
+        .card-img-top {
+            height: 380px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-pink);
+        }
+
+        .card-title {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-text {
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* From My Heart Section */
+        .from-my-heart-section {
+            background: #fefefe;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .message-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #fff;
+            position: relative;
+            padding-top: 120px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .message-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .message-card .message-img {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--primary-pink);
+        }
+
+        .message-card .icon {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .message-card .card-title {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-card .card-text {
+            color: #444;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Video Wish Section */
+        .wish-video-section {
+            background: var(--gradient-bg);
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 16px;
+            color: var(--text-light);
+        }
+
+        .wish-title {
+            font-size: 2.25rem;
+            color: var(--text-light);
+            text-shadow: 0 0 10px rgba(255, 110, 196, 0.7);
+            margin-bottom: 1.5rem;
+        }
+
+        .wish-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .wish-btn {
+            background: var(--gradient-bg);
+            color: var(--text-light);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .wish-video {
+            border-radius: 16px;
+            max-height: 700px;
+            width: 100%;
+            object-fit: cover;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            opacity: 0.8;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .card-swipe-container {
+                max-width: 300px;
+                height: 300px;
+            }
+
+            .wish-video {
+                max-height: 300px;
+            }
+
+            .wish-title {
+                font-size: 1.75rem;
+            }
+
+            /* About Section Marquee */
+            .about-marquee-wrapper {
+                overflow: hidden;
+                width: 100%;
+                position: relative;
+            }
+
+            .about-marquee {
+                display: flex;
+                gap: 1rem;
+                animation: marqueeScroll 1s linear infinite;
+            }
+
+            .about-marquee:hover {
+                animation-play-state: paused;
+                /* Pause on hover */
+            }
+
+            @keyframes marqueeScroll {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
+            }
+
+
+            /* Adjust card width for marquee */
+            .about-card {
+                min-width: 250px;
+                /* Adjust as needed */
+                flex-shrink: 0;
+            }
+
+
+            .card-img-top,
+            .message-img {
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 2rem;
+            }
+
+            .card-swipe-container {
+                max-width: 250px;
+                height: 250px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-text">
+                    <h1 id="hero-title"></h1>
+                    <p id="hero-subtitle"></p>
+                    <button class="btn-hero" id="hero-button"></button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card-swipe-container">
+                        <div class="card-stack" id="card-stack">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title" id="about-title"></h2>
+            <p class="section-subtitle" id="about-subtitle"></p>
+            <div class="about-marquee-wrapper">
+                <div class="about-marquee" id="about-cards"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- From My Heart Section -->
+    <section class="from-my-heart-section">
+        <div class="container">
+            <h2 class="section-title" id="heart-title"></h2>
+            <p class="section-subtitle" id="heart-subtitle"></p>
+            <div class="row mt-5 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="message-card">
+                        <div class="icon">💞</div>
+                        <img class="message-img" id="heart-image" alt="Personal Message">
+                        <div class="card-body">
+                            <h5 class="card-title" id="heart-message-title"></h5>
+                            <p class="card-text" id="heart-message-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Wish Section -->
+    <section class="wish-video-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="wish-card">
+                        <h2 class="wish-title" id="video-title"></h2>
+                        <p class="wish-text" id="video-text"></p>
+                        <button id="confettiBtn" class="wish-btn"></button>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <video class="wish-video" autoplay muted loop playsinline id="wish-video">
+                        <source type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./page/scrip/HBD.js"></script>
+    <script>
+        // Apply configuration
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply theme to CSS variables
+            const root = document.documentElement;
+            root.style.setProperty('--primary-pink', config.theme.primaryPink);
+            root.style.setProperty('--primary-purple', config.theme.primaryPurple);
+            root.style.setProperty('--text-dark', config.theme.textDark);
+            root.style.setProperty('--text-light', config.theme.textLight);
+            root.style.setProperty('--card-shadow', config.theme.cardShadow);
+
+            // Hero Section
+            document.getElementById('hero-title').textContent = config.heroSection.title;
+            document.getElementById('hero-subtitle').textContent = config.heroSection.subtitle;
+            document.getElementById('hero-button').textContent = config.heroSection.buttonText;
+
+            // Card Stack
+            const cardStack = document.getElementById('card-stack');
+            config.heroSection.images.forEach((src, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<img src="${src}" alt="Celebration ${index + 1}">`;
+                cardStack.appendChild(card);
+            });
+
+            // From My Heart Section
+            document.getElementById('heart-title').textContent = config.fromMyHeartSection.title;
+            document.getElementById('heart-subtitle').textContent = config.fromMyHeartSection.subtitle;
+            document.getElementById('heart-image').src = config.fromMyHeartSection.message.image;
+            document.getElementById('heart-image').alt = config.fromMyHeartSection.message.title;
+            document.getElementById('heart-message-title').textContent = config.fromMyHeartSection.message.title;
+            document.getElementById('heart-message-text').textContent = config.fromMyHeartSection.message.text;
+
+            // Video Section
+            document.getElementById('video-title').textContent = config.videoSection.title;
+            document.getElementById('video-text').innerHTML = config.videoSection.text.replace(/\n/g, '<br>');
+            document.getElementById('confettiBtn').textContent = config.videoSection.buttonText;
+            document.querySelector('#wish-video source').src = config.videoSection.videoSrc;
+            document.getElementById('wish-video').load();
+        });
+
+        // Confetti Animation
+        document.querySelectorAll('.btn-hero, #confettiBtn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    document.body.appendChild(confetti);
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)' },
+                        { transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 720}deg)` }
+                    ], {
+                        duration: 3000,
+                        easing: 'linear',
+                        fill: 'forwards'
+                    });
+                    setTimeout(() => confetti.remove(), 3000);
+                }
+            });
+        });
+
+
+      const aboutCards = document.getElementById('about-cards');
+        const cardsData = [
+            { image: './page/image/photo_1_2025-10-22_15-33-24.jpg', title: 'Wish 1', text: 'Hope you have an amazing day!' },
+            { image: './page/image/photo_2025-10-22_15-14-15.jpg', title: 'Wish 2', text: 'May your year be full of joy.' },
+            { image: './page/image/photo_2025-10-22_15-14-43.jpg', title: 'Wish 3', text: 'Keep shining bright!' },
+            { image: './page/image/photo_2025-10-22_15-16-05.jpg', title: 'Wish 4', text: 'Happiness and love always.' },
+            { image: './page/image/photo_2025-10-22_15-16-30.jpg', title: 'Wish 5', text: 'Enjoy every moment!' },
+            { image: './page/image/photo_2025-10-22_15-17-06.jpg', title: 'Wish 6', text: 'Cheers to new adventures.' },
+            { image: './page/image/photo_2025-10-22_15-17-59.jpg', title: 'Wish 7', text: 'You deserve the best!' },
+            { image: './page/image/photo_2025-10-22_15-18-17.jpg', title: 'Wish 8', text: 'Lots of fun and laughter.' }
+        ];
+
+
+        // Add cards twice for seamless loop
+        [...cardsData, ...cardsData].forEach(card => {
+            const div = document.createElement('div');
+            div.className = 'about-card';
+            div.innerHTML = `
+                <img src="${card.image}" class="card-img-top" alt="${card.title}">
+                <div class="card-body">
+                    <h5 class="card-title">${card.title}</h5>
+                    <p class="card-text">${card.text}</p>
+                </div>
+            `;
+            aboutCards.appendChild(div);
+        });
+    </script>
+</body>
+
+</html>
